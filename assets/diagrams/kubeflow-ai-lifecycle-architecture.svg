@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="980" viewBox="0 0 1440 980" role="img" aria-labelledby="title desc">
+  <title id="title">Kubeflow AI lifecycle architecture</title>
+  <desc id="desc">Kubeflow의 주요 subproject가 Kubernetes 위에서 AI lifecycle을 어떻게 연결하는지 보여주는 학습용 다이어그램</desc>
+  <defs>
+    <marker id="arrow-main" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-aux" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+      .foundation { fill: #eef2ff; stroke: #6366f1; stroke-width: 1.7; rx: 8; }
+      .ui { fill: #e8f4ff; stroke: #2563eb; stroke-width: 1.7; rx: 8; }
+      .workspace { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.7; rx: 8; }
+      .dev { fill: #ecfdf5; stroke: #16a34a; stroke-width: 1.7; rx: 8; }
+      .workflow { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.7; rx: 8; }
+      .train { fill: #fefce8; stroke: #ca8a04; stroke-width: 1.7; rx: 8; }
+      .registry { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.7; rx: 8; }
+      .serve { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.7; rx: 8; }
+      .store { fill: #eff6ff; stroke: #0284c7; stroke-width: 1.7; rx: 8; }
+      .title { font: 700 30px Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 16px Arial, sans-serif; fill: #475569; }
+      .group { font: 700 15px Arial, sans-serif; fill: #334155; }
+      .label { font: 700 18px Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+      .small { font: 400 13px Arial, sans-serif; fill: #334155; text-anchor: middle; }
+      .tiny { font: 400 12px Arial, sans-serif; fill: #64748b; text-anchor: middle; }
+      .legend-title { font: 700 14px Arial, sans-serif; fill: #0f172a; }
+      .legend-text { font: 400 13px Arial, sans-serif; fill: #334155; }
+      .line { fill: none; stroke: #334155; stroke-width: 2.4; marker-end: url(#arrow-main); }
+      .dash { fill: none; stroke: #64748b; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#arrow-aux); }
+      .badge { fill: #ffffff; stroke: #334155; stroke-width: 1.6; }
+      .badge-aux { fill: #ffffff; stroke: #64748b; stroke-width: 1.6; }
+      .badge-text { font: 700 12px Arial, sans-serif; fill: #334155; text-anchor: middle; dominant-baseline: central; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1440" height="980"/>
+  <text class="title" x="56" y="58">Kubeflow 전체 구조를 한 장으로 보기</text>
+  <text class="subtitle" x="56" y="88">선 위에는 번호만 두고, 자세한 설명은 README의 번호별 흐름 표에서 확인한다.</text>
+
+  <rect class="panel" x="44" y="124" width="1352" height="610"/>
+  <text class="group" x="72" y="154">Kubeflow on Kubernetes</text>
+
+  <rect class="foundation" x="88" y="610" width="1220" height="84"/>
+  <text class="label" x="698" y="644">Kubernetes cluster</text>
+  <text class="small" x="698" y="669">CRD, Controller, Pod, Job, Service, PVC, Secret, Namespace, RBAC</text>
+
+  <rect class="ui" x="88" y="210" width="190" height="88"/>
+  <text class="label" x="183" y="243">User</text>
+  <text class="small" x="183" y="268">ML engineer</text>
+  <text class="tiny" x="183" y="286">browser, kubectl, SDK</text>
+
+  <rect class="ui" x="360" y="210" width="220" height="88"/>
+  <text class="label" x="470" y="243">Dashboard</text>
+  <text class="small" x="470" y="268">central UI hub</text>
+  <text class="tiny" x="470" y="286">component web apps</text>
+
+  <rect class="workspace" x="674" y="210" width="234" height="88"/>
+  <text class="label" x="791" y="243">Profile / Namespace</text>
+  <text class="small" x="791" y="268">user workspace</text>
+  <text class="tiny" x="791" y="286">RBAC, PVC, Secret</text>
+
+  <rect class="dev" x="1000" y="210" width="220" height="88"/>
+  <text class="label" x="1110" y="243">Notebooks</text>
+  <text class="small" x="1110" y="268">Jupyter, VS Code</text>
+  <text class="tiny" x="1110" y="286">interactive development</text>
+
+  <rect class="workflow" x="338" y="390" width="220" height="92"/>
+  <text class="label" x="448" y="423">Pipelines</text>
+  <text class="small" x="448" y="448">workflow orchestration</text>
+  <text class="tiny" x="448" y="466">component, run, artifact</text>
+
+  <rect class="train" x="648" y="390" width="210" height="92"/>
+  <text class="label" x="753" y="423">Trainer</text>
+  <text class="small" x="753" y="448">training jobs</text>
+  <text class="tiny" x="753" y="466">TrainJob, workers</text>
+
+  <rect class="train" x="942" y="390" width="210" height="92"/>
+  <text class="label" x="1047" y="423">Katib</text>
+  <text class="small" x="1047" y="448">hyperparameter tuning</text>
+  <text class="tiny" x="1047" y="466">Experiment, Trial</text>
+
+  <rect class="store" x="162" y="528" width="238" height="74"/>
+  <text class="label" x="281" y="558">Object Store</text>
+  <text class="small" x="281" y="580">MinIO, S3, GCS</text>
+
+  <rect class="registry" x="566" y="528" width="238" height="74"/>
+  <text class="label" x="685" y="558">Model Registry</text>
+  <text class="small" x="685" y="580">model version, lineage</text>
+
+  <rect class="serve" x="976" y="528" width="220" height="74"/>
+  <text class="label" x="1086" y="558">KServe</text>
+  <text class="small" x="1086" y="580">InferenceService</text>
+
+  <rect class="ui" x="1252" y="528" width="110" height="74"/>
+  <text class="label" x="1307" y="558">Client</text>
+  <text class="small" x="1307" y="580">API call</text>
+
+  <path class="line" d="M278 254 H360"/>
+  <circle class="badge" cx="319" cy="254" r="12"/><text class="badge-text" x="319" y="254">1</text>
+
+  <path class="line" d="M580 254 H674"/>
+  <circle class="badge" cx="627" cy="254" r="12"/><text class="badge-text" x="627" y="254">2</text>
+
+  <path class="line" d="M908 254 H1000"/>
+  <circle class="badge" cx="954" cy="254" r="12"/><text class="badge-text" x="954" y="254">3</text>
+
+  <path class="line" d="M1110 298 V338 H448 V390"/>
+  <circle class="badge" cx="1110" cy="338" r="12"/><text class="badge-text" x="1110" y="338">4</text>
+
+  <path class="line" d="M400 482 L315 528"/>
+  <circle class="badge" cx="357" cy="505" r="12"/><text class="badge-text" x="357" y="505">5</text>
+
+  <path class="line" d="M558 436 H648"/>
+  <circle class="badge" cx="603" cy="436" r="12"/><text class="badge-text" x="603" y="436">6</text>
+
+  <path class="line" d="M753 482 V528"/>
+  <circle class="badge" cx="753" cy="505" r="12"/><text class="badge-text" x="753" y="505">7</text>
+
+  <path class="line" d="M942 436 H858"/>
+  <circle class="badge" cx="900" cy="436" r="12"/><text class="badge-text" x="900" y="436">8</text>
+
+  <path class="line" d="M804 565 H976"/>
+  <circle class="badge" cx="890" cy="565" r="12"/><text class="badge-text" x="890" y="565">9</text>
+
+  <path class="line" d="M1196 565 H1252"/>
+  <circle class="badge" cx="1224" cy="565" r="12"/><text class="badge-text" x="1224" y="565">10</text>
+
+  <path class="dash" d="M698 610 V300"/>
+  <circle class="badge-aux" cx="698" cy="328" r="12"/><text class="badge-text" x="698" y="328">A</text>
+
+  <path class="dash" d="M281 528 V500 H685 V528"/>
+  <circle class="badge-aux" cx="485" cy="500" r="12"/><text class="badge-text" x="485" y="500">B</text>
+
+  <rect class="panel" x="44" y="772" width="1352" height="154"/>
+  <text class="legend-title" x="70" y="802">읽는 법</text>
+  <text class="legend-text" x="70" y="830">1-3. 사용자는 Dashboard로 들어가고, Profile/Namespace 안에서 Notebook 같은 작업 환경을 만든다.</text>
+  <text class="legend-text" x="70" y="854">4-6. Notebook에서 만든 코드를 Pipeline으로 제출하고, Pipeline은 artifact를 저장하면서 Trainer 같은 학습 workload를 실행한다.</text>
+  <text class="legend-text" x="70" y="878">7-10. 학습 결과는 Registry에 등록되고, KServe로 배포되어 Client 요청을 처리한다. Katib는 여러 학습 trial을 만든다.</text>
+  <text class="legend-text" x="750" y="830">A. 모든 상위 기능은 Kubernetes CRD/controller가 실제 Pod, Job, Service로 바꿔 실행한다.</text>
+  <text class="legend-text" x="750" y="854">B. Object Store는 artifact/model 파일을 저장하고, Registry는 그 파일의 의미와 version 정보를 기록한다.</text>
+  <text class="legend-text" x="750" y="878">실선은 주요 lifecycle 흐름, 점선은 공통 기반/저장 계층 관계다.</text>
+</svg>
