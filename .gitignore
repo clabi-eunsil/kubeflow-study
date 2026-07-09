@@ -12,6 +12,10 @@ venv/
 __pycache__/
 *.py[cod]
 
+# Downloaded upstream manifests and release archives
+external/
+chapters/*/external/
+
 # OS/editor files
 .DS_Store
 Thumbs.db

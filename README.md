@@ -3,7 +3,7 @@
 이 문서는 Kubeflow를 처음부터 실습 중심으로 익히기 위한 학습 로드맵이다.
 각 항목은 공부하면서 체크하고, `실습`이 표시된 항목은 직접 실행 결과나 메모를 남기는 것을 목표로 한다.
 
-이 문서는 2026-07-08 기준 공식 문서를 참고해 작성했다. Kubeflow subproject, 설치 방식, 지원 Kubernetes version, image tag, API version, vendor distribution 정책은 바뀔 수 있으므로 챕터를 작성하거나 고칠 때 공식 문서를 다시 확인한다.
+Kubeflow subproject, 설치 방식, 지원 Kubernetes version, image tag, API version, vendor distribution 정책은 바뀔 수 있으므로 챕터를 작성하거나 고칠 때 공식 문서를 다시 확인한다.
 
 ## 진행 상태 표시
 
@@ -94,9 +94,9 @@ Kubernetes 실습은 최소한 아래 정보를 기록한다.
 
 ## 자료 생성 현황
 
-- [x] 1. [Kubeflow 전체 그림과 MLOps lifecycle](chapters/01-kubeflow-overview/README.md)
-- [ ] 2. 로컬 Kubernetes 실습 환경 준비
-- [ ] 3. Kubeflow 설치 구조와 배포 방식
+- [x] [1. Kubeflow 전체 그림과 MLOps lifecycle](chapters/01-kubeflow-overview/README.md)
+- [x] [2. 로컬 Kubernetes 실습 환경 준비](chapters/02-local-cluster-setup/README.md)
+- [x] [3. Kubeflow 설치 구조와 배포 방식](chapters/03-installation-structure/README.md)
 - [ ] 4. Dashboard, Profile, Namespace, 권한 모델
 - [ ] 5. Notebooks와 개발 환경
 - [ ] 6. Volume, Object Store, MinIO, artifact 저장 구조
@@ -136,7 +136,7 @@ Kubernetes 실습은 최소한 아래 정보를 기록한다.
 - [ ] 실습: namespace, pod, service, ingress/gateway 상태 확인
 - [ ] 실습 마무리: cluster 삭제 또는 실습 상태 기록
 
-자료: `chapters/02-local-cluster-setup/README.md`
+자료: [chapters/02-local-cluster-setup/README.md](chapters/02-local-cluster-setup/README.md)
 
 ## 3. Kubeflow 설치 구조와 배포 방식
 
@@ -148,7 +148,7 @@ Kubernetes 실습은 최소한 아래 정보를 기록한다.
 - [ ] 실습: Kubeflow namespace와 주요 pod 상태 확인
 - [ ] 실습 마무리: 설치 로그, 버전, 문제 해결 기록
 
-자료: `chapters/03-installation-structure/README.md`
+자료: [chapters/03-installation-structure/README.md](chapters/03-installation-structure/README.md)
 
 ## 4. Dashboard, Profile, Namespace, 권한 모델
 
